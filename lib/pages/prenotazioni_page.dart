@@ -12,6 +12,7 @@ import '../widgets/prenotazione_dialog.dart';
 import '../widgets/section_card.dart';
 import '../widgets/table_status_badge.dart';
 import '../widgets/app_action_button.dart';
+import '../widgets/dichiarazione_prenotazione_button.dart';
 
 import '../services/app_database.dart';
 import '../services/documento_word_docx_service.dart';
@@ -6015,6 +6016,14 @@ class _PrenotazioniPageState extends State<PrenotazioniPage> {
                                           elevation: 0,
                                         ),
                                       ),
+                                    ),
+
+                                    DichiarazionePrenotazioneButton(
+                                      selezionati: Set<int>.of(
+                                        prenotazioniSelezionateIds,
+                                      ),
+                                      caricaContesto: DatabaseService.instance
+                                          .getDichiarazionePrenotazioneContext,
                                     ),
 
                                     Tooltip(

@@ -7,6 +7,8 @@ import '../models/corso_piattaforma.dart';
 import '../models/prezzario.dart';
 import 'app_database.dart';
 import 'documento_word_context.dart';
+import 'dichiarazione_prenotazione_context.dart';
+import 'dichiarazione_prenotazione_repository.dart';
 
 class DatabaseService {
   DatabaseService._();
@@ -14,6 +16,27 @@ class DatabaseService {
   static final DatabaseService instance = DatabaseService._();
 
   Future<Database> get _db async => await AppDatabase.instance.database;
+
+  /// Recupera il gruppo completo associato alla prenotazione.
+  ///
+  /// Operazione di sola lettura, indipendente dalla paginazione UI.
+  Future<DichiarazionePrenotazioneContext> getDichiarazionePrenotazioneContext(
+    int prenotazioneId,
+  ) async {
+    if (prenotazioneId <= 0) {
+      throw ArgumentError.value(
+        prenotazioneId,
+        'prenotazioneId',
+        'Identificativo prenotazione non valido.',
+      );
+    }
+
+    final db = await _db;
+
+    return DichiarazionePrenotazioneRepository(
+      db,
+    ).caricaContesto(prenotazioneId);
+  }
 
   // =========================
   // DISCENTI

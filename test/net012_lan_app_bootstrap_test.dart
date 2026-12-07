@@ -25,22 +25,23 @@ void main() {
       expect(factoryChiamata, isFalse);
     });
 
-    test('configurazione incompleta mantiene applicazione locale', () {
+    test('configurazione incompleta blocca avvio LAN', () {
       var factoryChiamata = false;
 
-      final runtime = LanAppBootstrap.fromEnvironment(
-        const {'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765'},
-        bindingsFactory: (_) {
-          factoryChiamata = true;
+      expect(
+        () => LanAppBootstrap.fromEnvironment(
+          const {'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765'},
+          bindingsFactory: (_) {
+            factoryChiamata = true;
 
-          return LanClientBindings(
-            loadDiscenti: () async => const [],
-            close: () async {},
-          );
-        },
+            return LanClientBindings(
+              loadDiscenti: () async => const [],
+              close: () async {},
+            );
+          },
+        ),
+        throwsArgumentError,
       );
-
-      expect(runtime, isNull);
 
       expect(factoryChiamata, isFalse);
     });

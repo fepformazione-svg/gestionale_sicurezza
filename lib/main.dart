@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'pages/home_page.dart';
+import 'pages/lan_collaudo_page.dart';
 import 'services/backup_service.dart';
 import 'services/lan_app_bootstrap.dart';
 import 'services/lan_client_runtime.dart';
@@ -20,9 +21,11 @@ void main() async {
 
   databaseFactory = databaseFactoryFfi;
 
-  await BackupService.eseguiBackupAvvio();
-
   final lanRuntime = LanAppBootstrap.fromEnvironment(Platform.environment);
+
+  if (lanRuntime == null) {
+    await BackupService.eseguiBackupAvvio();
+  }
 
   runApp(MyApp(lanRuntime: lanRuntime));
 }
@@ -47,7 +50,9 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF3F4F6),
         useMaterial3: true,
       ),
-      home: AppConfig.loginObbligatorioAllAvvio
+      home: lanRuntime?.enabled == true
+          ? LanCollaudoPage(lanRuntime: lanRuntime!)
+          : AppConfig.loginObbligatorioAllAvvio
           ? LoginPage(
               onLoginRiuscito: () {
                 navigatorKey.currentState?.pushReplacement(

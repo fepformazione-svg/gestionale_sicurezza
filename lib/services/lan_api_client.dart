@@ -372,7 +372,7 @@ class LanApiClient {
 
   void _ensureOpen() {
     if (_closed) {
-      throw StateError('Client LAN giÃ  chiuso.');
+      throw StateError('Client LAN già chiuso.');
     }
   }
 

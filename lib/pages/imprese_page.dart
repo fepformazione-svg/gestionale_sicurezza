@@ -593,7 +593,7 @@ class _ImpresePageState extends State<ImpresePage> {
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Inserisci i dati dellâ€™impresa.',
+                    'Inserisci i dati dell’impresa.',
                     style: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
                   ),
                   const SizedBox(height: 24),
@@ -647,7 +647,7 @@ class _ImpresePageState extends State<ImpresePage> {
                           controller: viaController,
                           textCapitalization: TextCapitalization.words,
                           decoration: InputDecoration(
-                            labelText: 'Via / Piazza / LocalitÃ ',
+                            labelText: 'Via / Piazza / Località',
                             hintText: 'Es. Via Roma',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -1044,7 +1044,7 @@ class _ImpresePageState extends State<ImpresePage> {
                                                       if ((item.telefono ?? '')
                                                           .isNotEmpty)
                                                         'Tel: ${item.telefono}',
-                                                    ].join('   â€¢   '),
+                                                    ].join('   •   '),
                                                     style: const TextStyle(
                                                       fontSize: 13,
                                                       color: Color(0xFF6B7280),
@@ -1116,7 +1116,7 @@ class _ImpresePageState extends State<ImpresePage> {
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    'Aggiorna i dati dellâ€™impresa.',
+                    'Aggiorna i dati dell’impresa.',
                     style: TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
                   ),
                   const SizedBox(height: 24),

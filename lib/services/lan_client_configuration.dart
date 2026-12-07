@@ -26,11 +26,14 @@ class LanClientConfiguration {
 
     final rawCaCertificatePath = environment[caCertificateEnvironmentVariable];
 
-    if (rawUrl == null || rawToken == null) {
-      if (rawCaCertificatePath != null) {
-        throw ArgumentError('Configurazione CA LAN incompleta.');
-      }
+    if (rawUrl == null &&
+        rawToken == null &&
+        rawCaCertificatePath == null) {
       return null;
+    }
+
+    if (rawUrl == null || rawToken == null) {
+      throw ArgumentError('Configurazione LAN incompleta');
     }
 
     final baseUrl = rawUrl.trim();
@@ -38,10 +41,7 @@ class LanClientConfiguration {
     final apiToken = rawToken.trim();
 
     if (baseUrl.isEmpty || apiToken.isEmpty) {
-      if (rawCaCertificatePath != null) {
-        throw ArgumentError('Configurazione CA LAN incompleta.');
-      }
-      return null;
+      throw ArgumentError('Configurazione LAN incompleta');
     }
 
     final uri = Uri.tryParse(baseUrl);
@@ -50,10 +50,7 @@ class LanClientConfiguration {
         !uri.hasScheme ||
         uri.host.isEmpty ||
         (uri.scheme != 'http' && uri.scheme != 'https')) {
-      if (rawCaCertificatePath != null) {
-        throw ArgumentError('URL LAN non valido per la CA configurata.');
-      }
-      return null;
+      throw ArgumentError('URL LAN non valido');
     }
 
     final caCertificatePath = rawCaCertificatePath?.trim();

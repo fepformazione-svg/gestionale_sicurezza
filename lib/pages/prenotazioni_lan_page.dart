@@ -161,12 +161,14 @@ class _PrenotazioniLanPageState extends State<PrenotazioniLanPage> {
         _offset = offset;
         _loading = false;
       });
-    } catch (error) {
+    } catch (_) {
       if (!mounted || richiesta != _requestId) return;
       setState(() {
         _prenotazioni = const [];
         _conteggi = const {};
-        _errore = 'Impossibile caricare le Prenotazioni LAN: $error';
+        _errore =
+            'Impossibile caricare le Prenotazioni LAN. '
+            'Verificare la connessione e riprovare.';
         _loading = false;
       });
     }

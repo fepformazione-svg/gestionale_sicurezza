@@ -10,29 +10,32 @@ void main() {
       expect(config, isNull);
     });
 
-    test('solo URL mantiene modalita locale', () {
-      final config = LanClientConfiguration.fromEnvironment(const {
-        'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765',
-      });
-
-      expect(config, isNull);
+    test('solo URL blocca avvio LAN', () {
+      expect(
+        () => LanClientConfiguration.fromEnvironment(const {
+          'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765',
+        }),
+        throwsArgumentError,
+      );
     });
 
-    test('solo token mantiene modalita locale', () {
-      final config = LanClientConfiguration.fromEnvironment(const {
-        'GESTIONALE_SICUREZZA_LAN_TOKEN': 'token-test',
-      });
-
-      expect(config, isNull);
+    test('solo token blocca avvio LAN', () {
+      expect(
+        () => LanClientConfiguration.fromEnvironment(const {
+          'GESTIONALE_SICUREZZA_LAN_TOKEN': 'token-test',
+        }),
+        throwsArgumentError,
+      );
     });
 
-    test('URL non valido non attiva LAN', () {
-      final config = LanClientConfiguration.fromEnvironment(const {
-        'GESTIONALE_SICUREZZA_LAN_URL': 'indirizzo-non-valido',
-        'GESTIONALE_SICUREZZA_LAN_TOKEN': 'token-test',
-      });
-
-      expect(config, isNull);
+    test('URL non valido blocca avvio LAN', () {
+      expect(
+        () => LanClientConfiguration.fromEnvironment(const {
+          'GESTIONALE_SICUREZZA_LAN_URL': 'indirizzo-non-valido',
+          'GESTIONALE_SICUREZZA_LAN_TOKEN': 'token-test',
+        }),
+        throwsArgumentError,
+      );
     });
 
     test('URL e token validi attivano configurazione LAN', () {
@@ -59,13 +62,14 @@ void main() {
       expect(config!.baseUrl, 'https://server-lan.local:8765');
     });
 
-    test('token vuoto non attiva LAN', () {
-      final config = LanClientConfiguration.fromEnvironment(const {
-        'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765',
-        'GESTIONALE_SICUREZZA_LAN_TOKEN': '   ',
-      });
-
-      expect(config, isNull);
+    test('token vuoto blocca avvio LAN', () {
+      expect(
+        () => LanClientConfiguration.fromEnvironment(const {
+          'GESTIONALE_SICUREZZA_LAN_URL': 'http://192.168.0.104:8765',
+          'GESTIONALE_SICUREZZA_LAN_TOKEN': '   ',
+        }),
+        throwsArgumentError,
+      );
     });
   });
 }
